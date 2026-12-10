@@ -1,0 +1,18 @@
+llm:
+  model: null            # CLAUDE_MODEL env var wins; otherwise newest Sonnet from the models API
+  max_tokens: 4096
+  context_lines: 40
+bench:
+  runs: 3
+  match_line_tolerance: 8
+  truth: fixtures/truth.json
+  app: fixtures/acme-app
+  contracts: fixtures/contracts
+  results: bench/results.json
+paths:
+  registry: registry/vendors.yaml
+  reference_obligations: fixtures/contracts/obligations.reference.json
+  out_dir: out
+policy:
+  allowed_regions_prefix: [eu-, europe-, eu, de, fr]   # EEA region identifiers
+  personal_categories: [email, name, ip_address, free_text_customer_content, payment_data]

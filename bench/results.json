@@ -1,0 +1,37 @@
+{
+  "fixture": "synthetic (fixtures/acme-app); config-only is our re-implementation of that scope, not the ClauseOps product",
+  "config_only": {
+    "obligations": "hand-written reference (no LLM)",
+    "violations_total": 14,
+    "caught": 5,
+    "caught_ids": [
+      "V01",
+      "V02",
+      "V03",
+      "V04",
+      "V05"
+    ],
+    "missed_ids": [
+      "V06",
+      "V07",
+      "V08",
+      "V09",
+      "V10",
+      "V11",
+      "V12",
+      "V13",
+      "V14"
+    ],
+    "caught_config": 5,
+    "caught_code": 0,
+    "recall": 0.35714285714285715,
+    "precision": 1.0,
+    "false_positives_total": 0,
+    "false_positives_on_decoys": 0,
+    "decoys_total": 6,
+    "other_false_positives": 0,
+    "duplicate_findings": 0
+  },
+  "full": null,
+  "full_status": "NOT RUN: ANTHROPIC_API_KEY is not set"
+}

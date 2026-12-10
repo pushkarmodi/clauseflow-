@@ -1,0 +1,40 @@
+# ILLUSTRATIVE, verify before production use. Written from general knowledge; hosts, regions and SDK names may be incomplete or out of date.
+# Each vendor: hosts (regex on hostname, first match wins, region-specific entries first), sdks (package names / import roots), kind.
+vendors:
+  - {id: sentry, name: Sentry, kind: error_tracking, sdks: ["@sentry/node", "@sentry/browser", sentry_sdk, sentry-sdk],
+     hosts: [{pattern: '\.de\.sentry\.io$', region: eu}, {pattern: '\.us\.sentry\.io$', region: us}, {pattern: '(^|\.)sentry\.io$', region: us}]}
+  - {id: datadog, name: Datadog, kind: logging, sdks: [dd-trace, datadog, ddtrace],
+     hosts: [{pattern: 'datadoghq\.eu$', region: eu}, {pattern: 'datadoghq\.com$', region: us}]}
+  - {id: openai, name: OpenAI, kind: llm, sdks: [openai], hosts: [{pattern: '(^|\.)openai\.com$', region: us}]}
+  - {id: anthropic, name: Anthropic, kind: llm, sdks: ["@anthropic-ai/sdk", anthropic], hosts: [{pattern: '(^|\.)anthropic\.com$', region: us}]}
+  - {id: mistral, name: Mistral AI, kind: llm, sdks: ["@mistralai/mistralai", mistralai], hosts: [{pattern: '(^|\.)mistral\.ai$', region: eu}]}
+  - {id: cohere, name: Cohere, kind: llm, sdks: [cohere, cohere-ai], hosts: [{pattern: '(^|\.)cohere\.(ai|com)$', region: us}]}
+  - {id: google-ai, name: Google Generative AI, kind: llm, sdks: ["@google/generative-ai", google-generativeai], hosts: [{pattern: 'generativelanguage\.googleapis\.com$', region: us}]}
+  - {id: mixpanel, name: Mixpanel, kind: analytics, sdks: [mixpanel, mixpanel-browser],
+     hosts: [{pattern: 'api-eu\.mixpanel\.com$', region: eu}, {pattern: '(^|\.)mixpanel\.com$', region: us}]}
+  - {id: segment, name: Segment, kind: analytics, sdks: ["@segment/analytics-node", analytics-python], hosts: [{pattern: '(^|\.)segment\.(io|com)$', region: us}]}
+  - {id: amplitude, name: Amplitude, kind: analytics, sdks: ["@amplitude/analytics-node", amplitude-analytics],
+     hosts: [{pattern: 'api\.eu\.amplitude\.com$', region: eu}, {pattern: '(^|\.)amplitude\.com$', region: us}]}
+  - {id: posthog, name: PostHog, kind: analytics, sdks: [posthog-node, posthog],
+     hosts: [{pattern: 'eu\.i\.posthog\.com$', region: eu}, {pattern: '(^|\.)posthog\.com$', region: us}]}
+  - {id: plausible, name: Plausible, kind: analytics, sdks: [plausible-tracker], hosts: [{pattern: '(^|\.)plausible\.io$', region: eu}]}
+  - {id: google-analytics, name: Google Analytics, kind: analytics, sdks: [], hosts: [{pattern: '(^|\.)google-analytics\.com$', region: us}]}
+  - {id: launchdarkly, name: LaunchDarkly, kind: feature_flags, sdks: [launchdarkly-node-server-sdk, ldclient-py], hosts: [{pattern: '(^|\.)launchdarkly\.com$', region: us}]}
+  - {id: sendgrid, name: SendGrid, kind: email, sdks: ["@sendgrid/mail", sendgrid], hosts: [{pattern: '(^|\.)sendgrid\.(com|net)$', region: us}]}
+  - {id: mailgun, name: Mailgun, kind: email, sdks: [mailgun.js, mailgun], hosts: [{pattern: 'api\.eu\.mailgun\.net$', region: eu}, {pattern: '(^|\.)mailgun\.net$', region: us}]}
+  - {id: postmark, name: Postmark, kind: email, sdks: [postmark, postmarker], hosts: [{pattern: '(^|\.)postmarkapp\.com$', region: us}]}
+  - {id: mailjet, name: Mailjet, kind: email, sdks: [node-mailjet, mailjet-rest], hosts: [{pattern: '(^|\.)mailjet\.com$', region: eu}]}
+  - {id: twilio, name: Twilio, kind: sms, sdks: [twilio], hosts: [{pattern: '(^|\.)twilio\.com$', region: us}]}
+  - {id: newrelic, name: New Relic, kind: logging, sdks: [newrelic], hosts: [{pattern: 'eu\d*\.newrelic\.com$', region: eu}, {pattern: '(^|\.)newrelic\.com$', region: us}]}
+  - {id: loggly, name: Loggly, kind: logging, sdks: [winston-loggly-bulk], hosts: [{pattern: '(^|\.)loggly\.com$', region: us}]}
+  - {id: papertrail, name: Papertrail, kind: logging, sdks: [], hosts: [{pattern: '(^|\.)papertrailapp\.com$', region: us}]}
+  - {id: zapier, name: Zapier, kind: webhook, sdks: [], hosts: [{pattern: '(^|\.)zapier\.com$', region: us}]}
+  - {id: slack, name: Slack, kind: webhook, sdks: ["@slack/web-api", slack_sdk], hosts: [{pattern: '(^|\.)slack\.com$', region: us}]}
+  - {id: stripe, name: Stripe, kind: payments, sdks: [stripe], hosts: [{pattern: '(^|\.)stripe\.com$', region: us}]}
+  - {id: ipinfo, name: IPinfo, kind: geoip, sdks: [node-ipinfo, ipinfo], hosts: [{pattern: '(^|\.)ipinfo\.io$', region: us}]}
+  - {id: ipapi, name: ipapi, kind: geoip, sdks: [], hosts: [{pattern: '(^|\.)ipapi\.(co|com)$', region: us}]}
+  - {id: intercom, name: Intercom, kind: support, sdks: [intercom-client, python-intercom], hosts: [{pattern: 'api\.eu\.intercom\.io$', region: eu}, {pattern: '(^|\.)intercom\.io$', region: us}]}
+  - {id: hubspot, name: HubSpot, kind: crm, sdks: ["@hubspot/api-client", hubspot-api-client], hosts: [{pattern: 'api-eu1\.hubapi\.com$', region: eu}, {pattern: '(^|\.)hubapi\.com$', region: us}]}
+  - {id: aws, name: Amazon Web Services, kind: cloud, sdks: ["@aws-sdk/client-s3", "@aws-sdk/client-sqs", boto3], hosts: [{pattern: '(^|\.)amazonaws\.com$', region: from_host}]}
+  - {id: gcp-storage, name: Google Cloud Storage, kind: cloud, sdks: ["@google-cloud/storage", google-cloud-storage], hosts: [{pattern: 'storage\.googleapis\.com$', region: unknown}]}
+  - {id: azure-blob, name: Azure Blob Storage, kind: cloud, sdks: ["@azure/storage-blob", azure-storage-blob], hosts: [{pattern: '\.blob\.core\.windows\.net$', region: unknown}]}

@@ -1,0 +1,182 @@
+{
+  "note": "Hand-written reference obligations (NOT LLM output). Used for the config-only baseline and for tests when ANTHROPIC_API_KEY is unavailable. Quotes verified verbatim by tests.",
+  "obligations": [
+    {
+      "id": "helios-health-dpa#1",
+      "contract": "helios-health-dpa",
+      "type": "region",
+      "clause": "4.2",
+      "quote": "Customer Personal Data shall be processed only within the EEA, and shall not be transferred to, stored in, or made accessible from any country outside the EEA, including through logging, monitoring, analytics or error-reporting tools.",
+      "params": {
+        "allowed_regions": [
+          "EEA"
+        ]
+      }
+    },
+    {
+      "id": "helios-health-dpa#2",
+      "contract": "helios-health-dpa",
+      "type": "subprocessor",
+      "clause": "4.3",
+      "quote": "Processor shall not engage any Subprocessor other than those listed in Annex 3.",
+      "params": {
+        "allowed": [
+          "aws",
+          "sentry",
+          "datadog",
+          "mistral",
+          "mailjet",
+          "plausible"
+        ]
+      }
+    },
+    {
+      "id": "helios-health-dpa#3",
+      "contract": "helios-health-dpa",
+      "type": "retention_logs",
+      "clause": "5.1",
+      "quote": "Processor shall retain operational and application logs containing Customer Personal Data for no longer than 60 days.",
+      "params": {
+        "max_days": 60
+      }
+    },
+    {
+      "id": "helios-health-dpa#4",
+      "contract": "helios-health-dpa",
+      "type": "retention_export",
+      "clause": "5.2",
+      "quote": "shall delete exported copies of Customer Personal Data no later than 30 days after they are generated",
+      "params": {
+        "max_days": 30
+      }
+    },
+    {
+      "id": "helios-health-dpa#5",
+      "contract": "helios-health-dpa",
+      "type": "encryption",
+      "clause": "6.1",
+      "quote": "Processor shall encrypt Customer Personal Data at rest using industry-standard encryption, including all databases, object storage and message queues.",
+      "params": {
+        "at_rest": true
+      }
+    },
+    {
+      "id": "northwind-logistics-dpa#1",
+      "contract": "northwind-logistics-dpa",
+      "type": "region",
+      "clause": "4.2",
+      "quote": "Customer Personal Data shall be processed only within the EEA, and shall not be transferred to, stored in, or made accessible from any country outside the EEA, including through logging, monitoring, analytics or error-reporting tools.",
+      "params": {
+        "allowed_regions": [
+          "EEA"
+        ]
+      }
+    },
+    {
+      "id": "northwind-logistics-dpa#2",
+      "contract": "northwind-logistics-dpa",
+      "type": "subprocessor",
+      "clause": "4.3",
+      "quote": "Processor shall not engage any Subprocessor other than those listed in Annex 3.",
+      "params": {
+        "allowed": [
+          "aws",
+          "sentry",
+          "datadog",
+          "mistral",
+          "mailjet",
+          "plausible"
+        ]
+      }
+    },
+    {
+      "id": "northwind-logistics-dpa#3",
+      "contract": "northwind-logistics-dpa",
+      "type": "retention_logs",
+      "clause": "5.1",
+      "quote": "Processor shall retain operational and application logs containing Customer Personal Data for no longer than 90 days.",
+      "params": {
+        "max_days": 90
+      }
+    },
+    {
+      "id": "northwind-logistics-dpa#4",
+      "contract": "northwind-logistics-dpa",
+      "type": "retention_export",
+      "clause": "5.2",
+      "quote": "shall delete exported copies of Customer Personal Data no later than 30 days after they are generated",
+      "params": {
+        "max_days": 30
+      }
+    },
+    {
+      "id": "northwind-logistics-dpa#5",
+      "contract": "northwind-logistics-dpa",
+      "type": "encryption",
+      "clause": "6.1",
+      "quote": "Processor shall encrypt Customer Personal Data at rest using industry-standard encryption, including all databases, object storage and message queues.",
+      "params": {
+        "at_rest": true
+      }
+    },
+    {
+      "id": "verde-energie-dpa#1",
+      "contract": "verde-energie-dpa",
+      "type": "region",
+      "clause": "4.2",
+      "quote": "Customer Personal Data shall be processed only within the EEA, and shall not be transferred to, stored in, or made accessible from any country outside the EEA, including through logging, monitoring, analytics or error-reporting tools.",
+      "params": {
+        "allowed_regions": [
+          "EEA"
+        ]
+      }
+    },
+    {
+      "id": "verde-energie-dpa#2",
+      "contract": "verde-energie-dpa",
+      "type": "subprocessor",
+      "clause": "4.3",
+      "quote": "Processor shall not engage any Subprocessor other than those listed in Annex 3.",
+      "params": {
+        "allowed": [
+          "aws",
+          "sentry",
+          "datadog",
+          "mistral",
+          "mailjet",
+          "plausible"
+        ]
+      }
+    },
+    {
+      "id": "verde-energie-dpa#3",
+      "contract": "verde-energie-dpa",
+      "type": "retention_logs",
+      "clause": "5.1",
+      "quote": "Processor shall retain operational and application logs containing Customer Personal Data for no longer than 90 days.",
+      "params": {
+        "max_days": 90
+      }
+    },
+    {
+      "id": "verde-energie-dpa#4",
+      "contract": "verde-energie-dpa",
+      "type": "retention_export",
+      "clause": "5.2",
+      "quote": "shall delete exported copies of Customer Personal Data no later than 30 days after they are generated",
+      "params": {
+        "max_days": 30
+      }
+    },
+    {
+      "id": "verde-energie-dpa#5",
+      "contract": "verde-energie-dpa",
+      "type": "encryption",
+      "clause": "6.1",
+      "quote": "Processor shall encrypt Customer Personal Data at rest using industry-standard encryption, including all databases, object storage and message queues.",
+      "params": {
+        "at_rest": true
+      }
+    }
+  ]
+}

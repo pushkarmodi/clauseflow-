@@ -1,0 +1,4 @@
+anthropic
+python-hcl2
+pyyaml
+pytest
