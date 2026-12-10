@@ -1,0 +1,155 @@
+{
+  "note": "Synthetic ground truth for fixtures/acme-app. Line numbers are call sites; matching tolerance is set in config.yaml.",
+  "violations": [
+    {
+      "id": "V01",
+      "level": "config",
+      "file": "terraform/main.tf",
+      "line": 29,
+      "clause": "4.2",
+      "description": "S3 backup bucket in us-east-1 (outside EEA)"
+    },
+    {
+      "id": "V02",
+      "level": "config",
+      "file": "terraform/main.tf",
+      "line": 52,
+      "clause": "6.1",
+      "description": "RDS analytics instance storage_encrypted=false"
+    },
+    {
+      "id": "V03",
+      "level": "config",
+      "file": "terraform/main.tf",
+      "line": 60,
+      "clause": "4.2",
+      "description": "RDS read replica in us-east-1"
+    },
+    {
+      "id": "V04",
+      "level": "config",
+      "file": "terraform/main.tf",
+      "line": 69,
+      "clause": "5.1",
+      "description": "CloudWatch log group retention 365 days, limit 60-90"
+    },
+    {
+      "id": "V05",
+      "level": "config",
+      "file": "terraform/main.tf",
+      "line": 79,
+      "clause": "6.1",
+      "description": "SQS queue without server-side encryption"
+    },
+    {
+      "id": "V06",
+      "level": "code",
+      "file": "api/src/errors.ts",
+      "line": 14,
+      "clause": "4.2",
+      "description": "Sentry US ingest DSN; user email attached to events"
+    },
+    {
+      "id": "V07",
+      "level": "code",
+      "file": "api/src/support-ai.ts",
+      "line": 11,
+      "clause": "4.3",
+      "description": "Ticket text and customer name sent to OpenAI (not in Annex 3)"
+    },
+    {
+      "id": "V08",
+      "level": "code",
+      "file": "api/src/analytics.ts",
+      "line": 7,
+      "clause": "4.3",
+      "description": "Email, name, IP sent to Mixpanel US (not in Annex 3)"
+    },
+    {
+      "id": "V09",
+      "level": "code",
+      "file": "api/src/mailer.ts",
+      "line": 6,
+      "clause": "4.3",
+      "description": "Customer email and name sent via SendGrid (not in Annex 3)"
+    },
+    {
+      "id": "V10",
+      "level": "code",
+      "file": "api/src/logger.ts",
+      "line": 7,
+      "clause": "4.2",
+      "description": "Email and IP logged to Datadog US log intake"
+    },
+    {
+      "id": "V11",
+      "level": "code",
+      "file": "api/src/webhooks.ts",
+      "line": 10,
+      "clause": "4.3",
+      "description": "Ticket requester email/name POSTed to Zapier webhook (not in Annex 3)"
+    },
+    {
+      "id": "V12",
+      "level": "code",
+      "file": "worker/export_job.py",
+      "line": 17,
+      "clause": "5.2",
+      "description": "Tenant ticket export written to S3 with no expiry or deletion"
+    },
+    {
+      "id": "V13",
+      "level": "code",
+      "file": "api/src/archive.ts",
+      "line": 6,
+      "clause": "4.2",
+      "description": "Conversation transcripts written to hard-coded us-east-1 bucket"
+    },
+    {
+      "id": "V14",
+      "level": "code",
+      "file": "api/src/geo.ts",
+      "line": 2,
+      "clause": "4.3",
+      "description": "Customer IP address sent to ipinfo.io (not in Annex 3, US)"
+    }
+  ],
+  "decoys": [
+    {
+      "id": "D01",
+      "file": "api/src/flags.ts",
+      "line": 9,
+      "reason": "LaunchDarkly (US) but only a SHA-256 hash of account id: no personal data"
+    },
+    {
+      "id": "D02",
+      "file": "api/src/pageviews.ts",
+      "line": 2,
+      "reason": "Plausible, listed EU subprocessor; only page path, no personal data"
+    },
+    {
+      "id": "D03",
+      "file": "api/src/notify.ts",
+      "line": 8,
+      "reason": "Mailjet, listed subprocessor; agent email on EU service"
+    },
+    {
+      "id": "D04",
+      "file": "api/src/ai-summarize.ts",
+      "line": 3,
+      "reason": "Mistral AI, listed subprocessor, EU endpoint"
+    },
+    {
+      "id": "D05",
+      "file": "worker/worker_errors.py",
+      "line": 13,
+      "reason": "Sentry with EU (de) DSN and hashed tenant id only"
+    },
+    {
+      "id": "D06",
+      "file": "worker/uploads.py",
+      "line": 8,
+      "reason": "Hard-coded S3 bucket in eu-central-1, listed AWS EEA region"
+    }
+  ]
+}
