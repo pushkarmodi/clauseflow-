@@ -16,3 +16,8 @@ Pipeline: extract obligations (Claude, verbatim-quote verified) -> deterministic
     python -m bench
     pytest
 Model, runs and paths: `config.yaml` (`CLAUDE_MODEL` env overrides).
+
+## Demo script
+1. Show the DPA clause (`fixtures/contracts/*.md`, section 4.2): "Customer Personal Data shall be processed only within the EEA..." and Annex 3.
+2. Run config-only mode. It catches 5 of 14 seeded violations, all configuration-level (Terraform), and none of the 9 code-level ones. It reports nothing about `api/src/errors.ts:14`, where Sentry has a US DSN and `user.email` is attached.
+3. Run full ClauseFlow (needs `ANTHROPIC_API_KEY`) to surface the code-level violations with clause and `file:line` evidence, then show the benchmark table from `bench/results.json`.
