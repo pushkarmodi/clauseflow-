@@ -9,13 +9,23 @@ Pipeline: extract obligations (Claude, verbatim-quote verified) -> deterministic
 - The fixture is **synthetic** (14 seeded violations, 6 decoys). Config-only mode is our own re-implementation of configuration-only scope, not the ClauseOps product.
 - All numbers come from `bench/results.json` (`python -m bench`); none are quoted here by hand. Currently that file holds the config-only result only.
 
-## Use
+## Quick start (bring your own key)
+ClauseFlow's LLM stages use **your own Anthropic API key**; none is bundled. The key is read only from the `ANTHROPIC_API_KEY` environment variable.
+
     pip install -r requirements.txt
-    python -m clauseflow scan fixtures/acme-app --contracts fixtures/contracts            # needs ANTHROPIC_API_KEY
+    cp .env.example .env            # then edit .env and paste your key
+    set -a; source .env; set +a     # or simply: export ANTHROPIC_API_KEY=sk-ant-...
+    # optional: export CLAUDE_MODEL=<model id>  (default: newest Sonnet from the models API)
+
+    python -m clauseflow scan fixtures/acme-app --contracts fixtures/contracts   # full run (uses your key, costs API credits)
+    python -m bench                                                              # writes bench/results.json, 3 LLM runs
+    pytest                                                                       # no key needed (LLM mocked)
+
+Without a key you can still run the deterministic baseline:
+
     python -m clauseflow scan fixtures/acme-app --contracts fixtures/contracts --config-only --obligations fixtures/contracts/obligations.reference.json
-    python -m bench
-    pytest
-Model, runs and paths: `config.yaml` (`CLAUDE_MODEL` env overrides).
+
+If the key is missing, LLM commands exit with code 2 and a clear message. `.env` is git-ignored. Model, number of runs and paths live in `config.yaml`.
 
 ## Demo script
 1. Show the DPA clause (`fixtures/contracts/*.md`, section 4.2): "Customer Personal Data shall be processed only within the EEA..." and Annex 3.
